@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Panobianco Fitness - Transforme seu corpo com treinos personalizados, suplementos premium e consultoria especializada."
+    />
+    <title>Panobianco Fitness | Transforme seu Corpo</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+      :root {
+        /* ===== CORES ===== */
+        --cor-primaria: #ff6600;
+        --cor-primaria-escura: #e65c00;
+        --cor-primaria-clara: #ff8533;
+        --cor-dourada: #ffd700;
+        --cor-platinum: #e5e4e2;
+        --cor-escura: #0a0a0a;
+        --cor-mais-escura: #050505;
+        --cor-clara: #ffffff;
+        --cor-cinza: #6b7280;
+        --cor-cinza-clara: #f3f4f6;
+        --cor-cinza-escura: #1f2937;
+
+        /* ===== TIPOGRAFIA ===== */
+        --fonte-corpo: "Inter", sans-serif;
+        --fonte-titulo: "Montserrat", sans-serif;
+
+        /* ===== ESPAÇAMENTO ===== */
+        --espaco-xs: 0.5rem;
+        --espaco-sm: 1rem;
+        --espaco-md: 2rem;
+        --espaco-lg: 4rem;
+        --espaco-xl: 6rem;
+
+        /* ===== BORDAS ===== */
+        --raio-sm: 8px;
+        --raio-md: 16px;
+        --raio-lg: 24px;
+        --raio-total: 9999px;
+
+        /* ===== SOMBRAS ===== */
+        --sombra-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --sombra-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --sombra-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+        --sombra-brilho: 0 0 40px rgba(255, 102, 0, 0.3);
+
+        /* ===== TRANSIÇÕES ===== */
+        --transicao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--fonte-corpo);
+        background: var(--cor-clara);
+        color: var(--cor-escura);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* ===== UTILITÁRIOS ===== */
+      .container {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 var(--espaco-sm);
+      }
+
+      .secao {
+        padding: var(--espaco-xl) 0;
+      }
+
+      .titulo-secao {
+        font-family: var(--fonte-titulo);
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: var(--espaco-sm);
+        background: linear-gradient(
+          135deg,
+          var(--cor-escura) 0%,
+          var(--cor-primaria) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitulo-secao {
+        text-align: center;
+        color: var(--cor-cinza);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto var(--espaco-lg);
+      }
+
+      .botao {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 32px;
+        background: var(--cor-primaria);
+        color: var(--cor-clara);
+        border: none;
+        border-radius: var(--raio-total);
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: var(--transicao);
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--sombra-md);
+      }
+
+      .botao::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .botao:hover {
+        background: var(--cor-primaria-escura);
+        transform: translateY(-2px);
+        box-shadow: var(--sombra-lg), var(--sombra-brilho);
+      }
+
+      .botao:hover::before {
+        left: 100%;
+      }
+
+      .botao-contorno {
+        background: transparent;
+        border: 2px solid var(--cor-primaria);
+        color: var(--cor-primaria);
+      }
+
+      .botao-contorno:hover {
+        background: var(--cor-primaria);
+        color: var(--cor-clara);
+      }
+
+      .botao-grande {
+        padding: 18px 40px;
+        font-size: 1.1rem;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: var(--espaco-sm) 0;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: var(--transicao);
+      }
+
+      header.rolado {
+        padding: 8px 0;
+        box-shadow: var(--sombra-lg);
+      }
+
+      .header-interno {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+
+      .logo-imagem {
+        height: 45px;
+        width: auto;
+      }
+
+      .logo-texto {
+        font-family: var(--fonte-titulo);
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--cor-clara);
+      }
+
+      .logo-texto span {
+        color: var(--cor-primaria);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: var(--espaco-sm);
+      }
+
+      nav a {
+        color: var(--cor-clara);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: var(--raio-sm);
+        transition: var(--transicao);
+        position: relative;
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: var(--cor-primaria);
+        transition: var(--transicao);
+        transform: translateX(-50%);
+      }
+
+      nav a:hover,
+      nav a.ativo {
+        color: var(--cor-primaria);
+      }
+
+      nav a:hover::after,
+      nav a.ativo::after {
+        width: 70%;
+      }
+
+      .acoes-header {
+        display: flex;
+        align-items: center;
+        gap: var(--espaco-sm);
+      }
+
+      .botao-login {
+        padding: 10px 24px;
+        font-size: 0.95rem;
+      }
+
+      .botao-mobile {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+      }
+
+      .botao-mobile span {
+        width: 24px;
+        height: 2px;
+        background: var(--cor-clara);
+        border-radius: 2px;
+        transition: var(--transicao);
+      }
+
+      /* ===== LOADER CORRETO ===== */
+      .carregando {
+        position: fixed;
+        inset: 0;
+        background: var(--cor-mais-escura);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .carregando.oculto {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .conteudo-carregamento {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+
+      /* Logo no loader */
+      .logo-loader {
+        max-width: 180px;
+        height: auto;
+        animation: brilhar 2s infinite;
+      }
+
+      @keyframes brilhar {
+        0%,
+        100% {
+          filter: brightness(1);
+        }
+        50% {
+          filter: brightness(1.3);
+        }
+      }
+
+      /* Fallback se a imagem não carregar */
+      .logo-loader-placeholder {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(
+          135deg,
+          var(--cor-primaria),
+          var(--cor-primaria-clara)
+        );
+        border-radius: var(--raio-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--fonte-titulo);
+        font-size: 3rem;
+        font-weight: 900;
+        color: white;
+      }
+
+      .barra-carregamento {
+        width: 200px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--raio-total);
+        overflow: hidden;
+      }
+
+      .progresso-carregamento {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          var(--cor-primaria),
+          var(--cor-primaria-clara)
+        );
+        border-radius: var(--raio-total);
+        animation: carregar 2s ease-in-out forwards;
+      }
+
+      @keyframes carregar {
+        0% {
+          width: 0%;
+        }
+        50% {
+          width: 70%;
+        }
+        100% {
+          width: 100%;
+        }
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          var(--cor-mais-escura) 0%,
+          var(--cor-escura) 50%,
+          #1a1a2e 100%
+        );
+        overflow: hidden;
+        padding-top: 80px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 80%,
+            rgba(255, 102, 0, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 80% 20%,
+            rgba(255, 102, 0, 0.1) 0%,
+            transparent 50%
+          );
+        opacity: 0.6;
+      }
+
+      .hero-conteudo {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 900px;
+        padding: var(--espaco-md);
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 20px;
+        background: rgba(255, 102, 0, 0.15);
+        border: 1px solid rgba(255, 102, 0, 0.3);
+        border-radius: var(--raio-total);
+        color: var(--cor-primaria-clara);
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: var(--espaco-md);
+        animation: pulsar 2s infinite;
+      }
+
+      @keyframes pulsar {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 12px rgba(255, 102, 0, 0);
+        }
+      }
+
+      .hero h1 {
+        font-family: var(--fonte-titulo);
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        font-weight: 900;
+        line-height: 1.1;
+        color: var(--cor-clara);
+        margin-bottom: var(--espaco-sm);
+        letter-spacing: -0.02em;
+      }
+
+      .hero h1 span {
+        background: linear-gradient(
+          135deg,
+          var(--cor-primaria),
+          var(--cor-primaria-clara)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero p {
+        font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 650px;
+        margin: 0 auto var(--espaco-lg);
+        line-height: 1.7;
+      }
+
+      .hero-botoes {
+        display: flex;
+        gap: var(--espaco-sm);
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: var(--espaco-lg);
+      }
+
+      .hero-estatisticas {
+        display: flex;
+        justify-content: center;
+        gap: var(--espaco-lg);
+        flex-wrap: wrap;
+      }
+
+      .item-estatistica {
+        text-align: center;
+      }
+
+      .numero-estatistica {
+        font-family: var(--fonte-titulo);
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--cor-primaria);
+        display: block;
+      }
+
+      .rotulo-estatistica {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+      }
+
+      .hero-rolagem {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: quicar 2s infinite;
+      }
+
+      @keyframes quicar {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        40% {
+          transform: translateX(-50%) translateY(-10px);
+        }
+        60% {
+          transform: translateX(-50%) translateY(-5px);
+        }
+      }
+
+      .hero-rolagem i {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1.5rem;
+      }
+
+      /* ===== PRODUTOS COM FOTOS ===== */
+      .produtos {
+        background: var(--cor-cinza-clara);
+      }
+
+      .grade-produtos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--espaco-md);
+      }
+
+      .cartao-produto {
+        background: var(--cor-clara);
+        border-radius: var(--raio-lg);
+        overflow: hidden;
+        box-shadow: var(--sombra-md);
+        transition: var(--transicao);
+        border: 1px solid transparent;
+        position: relative;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .cartao-produto::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--cor-primaria),
+          var(--cor-primaria-clara)
+        );
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+        z-index: 1;
+      }
+
+      .cartao-produto:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--sombra-lg);
+        border-color: rgba(255, 102, 0, 0.2);
+      }
+
+      .cartao-produto:hover::before {
+        transform: scaleX(1);
+      }
+
+      .produto-imagem-container {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          var(--cor-cinza-clara),
+          var(--cor-cinza)
+        );
+        position: relative;
+      }
+
+      .produto-imagem {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+
+      .cartao-produto:hover .produto-imagem {
+        transform: scale(1.08);
+      }
+
+      .produto-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: var(--cor-primaria);
+        color: white;
+        padding: 4px 12px;
+        border-radius: var(--raio-total);
+        font-size: 0.75rem;
+        font-weight: 700;
+        z-index: 2;
+      }
+
+      .produto-conteudo {
+        padding: var(--espaco-md);
+        text-align: center;
+      }
+
+      .cartao-produto h3 {
+        font-family: var(--fonte-titulo);
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: var(--espaco-xs);
+        color: var(--cor-escura);
+      }
+
+      .cartao-produto p {
+        color: var(--cor-cinza);
+        font-size: 0.95rem;
+        margin-bottom: var(--espaco-sm);
+        line-height: 1.6;
+      }
+
+      .preco-produto {
+        font-family: var(--fonte-titulo);
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--cor-primaria);
+        margin: var(--espaco-xs) 0;
+      }
+
+      .preco-antigo {
+        color: var(--cor-cinza);
+        text-decoration: line-through;
+        font-size: 1rem;
+        margin-left: 8px;
+      }
+
+      /* ===== PLANOS ===== */
+      .grade-planos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--espaco-md);
+        justify-content: center;
+      }
+
+      .cartao-plano {
+        border: 2px solid var(--cor-primaria);
+        padding: var(--espaco-lg);
+        width: 320px;
+        text-align: center;
+        background: var(--cor-clara);
+        border-radius: var(--raio-lg);
+        transition: var(--transicao);
+        position: relative;
+        box-shadow: var(--sombra-md);
+      }
+
+      .cartao-plano:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--sombra-lg);
+      }
+
+      .cartao-plano.destaque {
+        border-color: var(--cor-primaria);
+        box-shadow: var(--sombra-brilho);
+        transform: scale(1.05);
+        z-index: 2;
+      }
+
+      .cartao-plano.destaque::before {
+        content: "MAIS POPULAR";
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--cor-primaria);
+        color: white;
+        padding: 4px 16px;
+        border-radius: var(--raio-total);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .cartao-plano.destaque:hover {
+        transform: scale(1.05) translateY(-8px);
+      }
+
+      /* Cores específicas dos planos */
+      .cartao-plano.gold {
+        border-color: var(--cor-dourada);
+      }
+
+      .cartao-plano.gold .nome-plano {
+        color: #b8860b;
+      }
+
+      .cartao-plano.platinum {
+        border-color: var(--cor-platinum);
+      }
+
+      .cartao-plano.platinum .nome-plano {
+        color: #6c7a7d;
+      }
+
+      .cartao-plano.orange {
+        border-color: var(--cor-primaria);
+      }
+
+      .cartao-plano.orange .nome-plano {
+        color: var(--cor-primaria);
+      }
+
+      .icone-plano {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto var(--espaco-sm);
+        border-radius: var(--raio-total);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+      }
+
+      .cartao-plano.gold .icone-plano {
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        color: #b8860b;
+      }
+
+      .cartao-plano.platinum .icone-plano {
+        background: linear-gradient(135deg, #e5e4e2, #c0c0c0);
+        color: #6c7a7d;
+      }
+
+      .cartao-plano.orange .icone-plano {
+        background: linear-gradient(
+          135deg,
+          var(--cor-primaria),
+          var(--cor-primaria-clara)
+        );
+        color: white;
+      }
+
+      .nome-plano {
+        font-family: var(--fonte-titulo);
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: var(--espaco-sm);
+      }
+
+      .tipo-plano {
+        display: inline-block;
+        background: var(--cor-cinza-clara);
+        padding: 4px 12px;
+        border-radius: var(--raio-total);
+        font-size: 0.85rem;
+        color: var(--cor-cinza);
+        margin-bottom: var(--espaco-sm);
+        font-weight: 600;
+      }
+
+      .preco-plano {
+        font-family: var(--fonte-titulo);
+        font-weight: 800;
+        margin: var(--espaco-xs) 0;
+      }
+
+      .preco-plano span {
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--cor-cinza);
+      }
+
+      .economia {
+        display: inline-block;
+        background: rgba(255, 102, 0, 0.15);
+        color: var(--cor-primaria);
+        padding: 4px 12px;
+        border-radius: var(--raio-total);
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: var(--espaco-md);
+      }
+
+      .recursos-plano {
+        list-style: none;
+        margin: var(--espaco-lg) 0;
+        text-align: left;
+      }
+
+      .recursos-plano li {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--cor-cinza-clara);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+        color: var(--cor-cinza-escura);
+      }
+
+      .recursos-plano li i {
+        color: var(--cor-primaria);
+        font-size: 1rem;
+        min-width: 20px;
+      }
+
+      .recursos-plano li.indisponivel {
+        color: var(--cor-cinza);
+        opacity: 0.6;
+      }
+
+      .recursos-plano li.indisponivel i {
+        color: var(--cor-cinza);
+      }
+
+      /* ===== DEPOIMENTOS ===== */
+      .depoimentos {
+        background: linear-gradient(
+          135deg,
+          var(--cor-escura),
+          var(--cor-mais-escura)
+        );
+        color: var(--cor-clara);
+      }
+
+      .depoimentos .titulo-secao {
+        background: linear-gradient(
+          135deg,
+          var(--cor-clara) 0%,
+          var(--cor-primaria) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .depoimentos .subtitulo-secao {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .grade-depoimentos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--espaco-md);
+      }
+
+      .cartao-depoimento {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--raio-lg);
+        padding: var(--espaco-md);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: var(--transicao);
+      }
+
+      .cartao-depoimento:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-5px);
+      }
+
+      .estrelas-depoimento {
+        color: #fbbf24;
+        margin-bottom: var(--espaco-sm);
+        font-size: 1.1rem;
+      }
+
+      .texto-depoimento {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin-bottom: var(--espaco-md);
+        opacity: 0.95;
+      }
+
+      .autor-depoimento {
+        display: flex;
+        align-items: center;
+        gap: var(--espaco-sm);
+      }
+
+      .avatar-autor {
+        width: 50px;
+        height: 50px;
+        border-radius: var(--raio-total);
+        background: linear-gradient(
+          135deg,
+          var(--cor-primaria),
+          var(--cor-primaria-escura)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: white;
+        font-size: 1.2rem;
+      }
+
+      .info-autor h4 {
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .info-autor p {
+        font-size: 0.9rem;
+        opacity: 0.7;
+      }
+
+      /* ===== CTA ===== */
+      .cta {
+        background: linear-gradient(
+          135deg,
+          var(--cor-primaria),
+          var(--cor-primaria-escura)
+        );
+        text-align: center;
+        color: var(--cor-clara);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+        animation: girar 20s linear infinite;
+      }
+
+      @keyframes girar {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .conteudo-cta {
+        position: relative;
+        z-index: 2;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .cta h2 {
+        font-family: var(--fonte-titulo);
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        margin-bottom: var(--espaco-sm);
+      }
+
+      .cta p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        margin-bottom: var(--espaco-lg);
+      }
+
+      .cta .botao {
+        background: var(--cor-clara);
+        color: var(--cor-primaria);
+      }
+
+      .cta .botao:hover {
+        background: var(--cor-escura);
+        color: var(--cor-clara);
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: var(--cor-mais-escura);
+        color: rgba(255, 255, 255, 0.7);
+        padding: var(--espaco-xl) 0 var(--espaco-lg);
+      }
+
+      .grade-footer {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--espaco-lg);
+        margin-bottom: var(--espaco-lg);
+      }
+
+      .marca-footer .logo {
+        margin-bottom: var(--espaco-sm);
+      }
+
+      .marca-footer p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: var(--espaco-sm);
+      }
+
+      .links-sociais {
+        display: flex;
+        gap: var(--espaco-xs);
+      }
+
+      .links-sociais a {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--raio-total);
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--cor-clara);
+        text-decoration: none;
+        transition: var(--transicao);
+      }
+
+      .links-sociais a:hover {
+        background: var(--cor-primaria);
+        transform: translateY(-3px);
+      }
+
+      .links-footer h4 {
+        color: var(--cor-clara);
+        font-weight: 600;
+        margin-bottom: var(--espaco-sm);
+        font-size: 1.1rem;
+      }
+
+      .links-footer ul {
+        list-style: none;
+      }
+
+      .links-footer li {
+        margin-bottom: 8px;
+      }
+
+      .links-footer a {
+        color: inherit;
+        text-decoration: none;
+        transition: var(--transicao);
+        font-size: 0.95rem;
+      }
+
+      .links-footer a:hover {
+        color: var(--cor-primaria);
+        padding-left: 4px;
+      }
+
+      .rodape {
+        text-align: center;
+        padding-top: var(--espaco-sm);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+      }
+
+      .rodape a {
+        color: var(--cor-primaria);
+        text-decoration: none;
+      }
+
+      /* ===== RESPONSIVO ===== */
+
+      @media (max-width: 1024px) {
+        .grade-planos {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .cartao-plano {
+          width: 100%;
+          max-width: 400px;
+        }
+
+        .cartao-plano.destaque {
+          transform: none;
+        }
+
+        .cartao-plano.destaque:hover {
+          transform: translateY(-8px);
+        }
+      }
+
+      @media (max-width: 968px) {
+        .cartao-plano.destaque {
+          transform: none;
+        }
+        .cartao-plano.destaque:hover {
+          transform: translateY(-5px);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .botao-mobile {
+          display: flex;
+        }
+
+        nav {
+          position: fixed;
+          top: 70px;
+          left: 0;
+          right: 0;
+          background: var(--cor-escura);
+          flex-direction: column;
+          padding: var(--espaco-md);
+          gap: 4px;
+          transform: translateY(-150%);
+          transition: var(--transicao);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav.ativo {
+          transform: translateY(0);
+        }
+        nav a {
+          width: 100%;
+          text-align: center;
+          padding: 12px;
+        }
+
+        .acoes-header {
+          display: none;
+        }
+        .hero-botoes {
+          flex-direction: column;
+          align-items: center;
+        }
+        .hero-estatisticas {
+          gap: var(--espaco-md);
+        }
+        .numero-estatistica {
+          font-size: 1.5rem;
+        }
+        .secao {
+          padding: var(--espaco-lg) 0;
+        }
+
+        .produto-imagem-container {
+          height: 200px;
+        }
+
+        .logo-loader {
+          max-width: 150px;
+        }
+      }
+
+      /* ===== ANIMAÇÕES DE ENTRADA ===== */
+      .animar-ao-rolar {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .animar-ao-rolar {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loader com Logo -->
+    <div class="carregando" id="loader">
+      <div class="conteudo-carregamento">
+        <!-- Sua logo aqui - substitua src="sua-logo.png" pelo caminho real -->
+        <img
+          src="/img/Logo panobianco academia.png"
+          alt="Panobianco Fitness"
+          class="logo-loader"
+          onerror="
+            this.style.display = 'none';
+            this.nextElementSibling.style.display = 'flex';
+          "
+        />
+        <div class="logo-loader-placeholder" style="display: none">P</div>
+        <div class="barra-carregamento">
+          <div class="progresso-carregamento"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header id="cabecalho">
+      <div class="container header-interno">
+        <a href="#" class="logo">
+          <img
+            src="./img/Logo panobianco academia.png"
+            alt="Panobianco Fitness"
+            class="logo-imagem"
+            onerror="this.style.display = 'none'"
+          />
+        </a>
+
+        <button class="botao-mobile" id="botaoMobile" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav id="navegacao">
+          <a href="#" class="ativo">Início</a>
+          <a href="#produtos">Produtos</a>
+          <a href="#planos">Planos</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="acoes-header">
+          <a href="#" class="botao botao-contorno botao-login">Entrar</a>
+          <a href="#planos" class="botao botao-login">Começar</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-conteudo">
+        <div class="hero-badge">
+          <i class="fas fa-bolt"></i>
+          Novo: Consultoria Online Disponível
+        </div>
+
+        <h1>
+          Transforme seu <span>corpo</span>, transforme sua <span>vida</span>
+        </h1>
+        <p>
+          Treine com qualidade e estilo. Planos personalizados, suplementos
+          premium e suporte especializado para alcançar seus objetivos fitness.
+        </p>
+
+        <div class="hero-botoes">
+          <a href="#planos" class="botao botao-grande">
+            <i class="fas fa-rocket"></i> Começar Agora
+          </a>
+          <a href="#produtos" class="botao botao-grande botao-contorno">
+            <i class="fas fa-play-circle"></i> Ver Produtos
+          </a>
+        </div>
+
+        <div class="hero-estatisticas">
+          <div class="item-estatistica">
+            <span class="numero-estatistica">10k+</span>
+            <span class="rotulo-estatistica">Alunos Ativos</span>
+          </div>
+          <div class="item-estatistica">
+            <span class="numero-estatistica">98%</span>
+            <span class="rotulo-estatistica">Satisfação</span>
+          </div>
+          <div class="item-estatistica">
+            <span class="numero-estatistica">5+</span>
+            <span class="rotulo-estatistica">Anos de Experiência</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#produtos" class="hero-rolagem">
+        <i class="fas fa-chevron-down"></i>
+      </a>
+    </section>
+
+    <!-- Produtos -->
+    <section class="secao produtos" id="produtos">
+      <div class="container">
+        <h2 class="titulo-secao">Nossos Produtos</h2>
+        <p class="subtitulo-secao">
+          Suplementos de alta qualidade desenvolvidos para potencializar seus
+          resultados com segurança e eficácia.
+        </p>
+
+        <div class="grade-produtos">
+          <div class="cartao-produto animar-ao-rolar">
+            <div class="produto-imagem-container">
+              <span class="produto-badge">MAIS VENDIDO</span>
+              <img
+                src="whey-protein.jpg"
+                alt="Whey Protein Premium"
+                class="produto-imagem"
+                onerror="
+                  this.src =
+                    'https://images.unsplash.com/photo-1579722063399-563c6272f6f8?w=600&h=400&fit=crop'
+                "
+              />
+            </div>
+            <div class="produto-conteudo">
+              <h3>Whey Protein Premium</h3>
+              <p>
+                Proteína isolada de rápida absorção para ganho muscular e
+                recuperação acelerada.
+              </p>
+              <div class="preco-produto">
+                R$ 149,90 <span class="preco-antigo">R$ 199,90</span>
+              </div>
+              <button class="botao">Comprar</button>
+            </div>
+          </div>
+
+          <div class="cartao-produto animar-ao-rolar">
+            <div class="produto-imagem-container">
+              <img
+                src="pre-treino.jpg"
+                alt="Pré-Treino Extreme"
+                class="produto-imagem"
+                onerror="
+                  this.src =
+                    'https://images.unsplash.com/photo-1534256958597-7fe685cbd747?w=600&h=400&fit=crop'
+                "
+              />
+            </div>
+            <div class="produto-conteudo">
+              <h3>Pré-Treino Extreme</h3>
+              <p>
+                Energia explosiva, foco mental e pump muscular para treinos
+                intensos.
+              </p>
+              <div class="preco-produto">
+                R$ 89,90 <span class="preco-antigo">R$ 119,90</span>
+              </div>
+              <button class="botao">Comprar</button>
+            </div>
+          </div>
+
+          <div class="cartao-produto animar-ao-rolar">
+            <div class="produto-imagem-container">
+              <span class="produto-badge">NOVO</span>
+              <img
+                src="creatina.jpg"
+                alt="Creatina Monohidratada"
+                class="produto-imagem"
+                onerror="
+                  this.src =
+                    'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop'
+                "
+              />
+            </div>
+            <div class="produto-conteudo">
+              <h3>Creatina Monohidratada</h3>
+              <p>
+                Aumento de força, potência e volume muscular com pureza
+                certificada.
+              </p>
+              <div class="preco-produto">
+                R$ 79,90 <span class="preco-antigo">R$ 99,90</span>
+              </div>
+              <button class="botao">Comprar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planos -->
+    <section class="secao" id="planos">
+      <div class="container">
+        <h2 class="titulo-secao">Escolha seu Plano</h2>
+        <p class="subtitulo-secao">
+          Planos flexíveis adaptados ao seu nível e objetivos. Cancele quando
+          quiser.
+        </p>
+
+        <div class="grade-planos">
+          <!-- Gold Mensal -->
+          <div class="cartao-plano gold animar-ao-rolar">
+            <div class="icone-plano">
+              <i class="fas fa-crown"></i>
+            </div>
+            <h3 class="nome-plano">Gold</h3>
+            <span class="tipo-plano">Mensal</span>
+            <div class="preco-plano">R$ 97<span>/mês</span></div>
+            <ul class="recursos-plano">
+              <li>
+                <i class="fas fa-check-circle"></i> Acesso total à academia
+              </li>
+              <li><i class="fas fa-check-circle"></i> Treino personalizado</li>
+              <li><i class="fas fa-check-circle"></i> App de acompanhamento</li>
+              <li><i class="fas fa-check-circle"></i> Suporte básico</li>
+              <li class="indisponivel">
+                <i class="fas fa-times-circle"></i> Avaliação física
+              </li>
+            </ul>
+            <button class="botao botao-contorno">Assinar Gold</button>
+          </div>
+
+          <!-- Gold Recorrente -->
+          <div class="cartao-plano gold animar-ao-rolar">
+            <div class="icone-plano">
+              <i class="fas fa-crown"></i>
+            </div>
+            <h3 class="nome-plano">Gold</h3>
+            <span class="tipo-plano">Recorrente</span>
+            <div class="preco-plano">R$ 87<span>/mês</span></div>
+            <span class="economia">ECONOMIZE 10%</span>
+            <ul class="recursos-plano">
+              <li>
+                <i class="fas fa-check-circle"></i> Acesso total à academia
+              </li>
+              <li><i class="fas fa-check-circle"></i> Treino personalizado</li>
+              <li><i class="fas fa-check-circle"></i> App de acompanhamento</li>
+              <li><i class="fas fa-check-circle"></i> Suporte prioritário</li>
+              <li class="indisponivel">
+                <i class="fas fa-times-circle"></i> Avaliação física
+              </li>
+            </ul>
+            <button class="botao">Assinar Gold</button>
+          </div>
+
+          <!-- Platinum Mensal -->
+          <div class="cartao-plano platinum animar-ao-rolar">
+            <div class="icone-plano">
+              <i class="fas fa-gem"></i>
+            </div>
+            <h3 class="nome-plano">Platinum</h3>
+            <span class="tipo-plano">Mensal</span>
+            <div class="preco-plano">R$ 197<span>/mês</span></div>
+            <ul class="recursos-plano">
+              <li><i class="fas fa-check-circle"></i> Tudo do Gold</li>
+              <li>
+                <i class="fas fa-check-circle"></i> Personal trainer online
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Avaliação física mensal
+              </li>
+              <li><i class="fas fa-check-circle"></i> Suporte WhatsApp</li>
+              <li class="indisponivel">
+                <i class="fas fa-times-circle"></i> Plano alimentar
+              </li>
+            </ul>
+            <button class="botao botao-contorno">Assinar Platinum</button>
+          </div>
+
+          <!-- Platinum Recorrente -->
+          <div class="cartao-plano platinum destaque animar-ao-rolar">
+            <h3 class="nome-plano">Platinum</h3>
+            <span class="tipo-plano">Recorrente</span>
+            <div class="preco-plano">R$ 177<span>/mês</span></div>
+            <span class="economia">MAIS POPULAR - ECONOMIZE 10%</span>
+            <ul class="recursos-plano">
+              <li><i class="fas fa-check-circle"></i> Tudo do Gold</li>
+              <li>
+                <i class="fas fa-check-circle"></i> Personal trainer online
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Avaliação física mensal
+              </li>
+              <li><i class="fas fa-check-circle"></i> Suporte VIP WhatsApp</li>
+              <li>
+                <i class="fas fa-check-circle"></i> 1 consulta nutricional
+              </li>
+            </ul>
+            <button class="botao">Assinar Platinum</button>
+          </div>
+
+          <!-- Orange Anual -->
+          <div class="cartao-plano orange animar-ao-rolar">
+            <div class="icone-plano">
+              <i class="fas fa-fire"></i>
+            </div>
+            <h3 class="nome-plano">Orange</h3>
+            <span class="tipo-plano">Anual</span>
+            <div class="preco-plano">R$ 1.497<span>/ano</span></div>
+            <span class="economia">ECONOMIZE R$ 627</span>
+            <ul class="recursos-plano">
+              <li><i class="fas fa-check-circle"></i> Tudo do Platinum</li>
+              <li>
+                <i class="fas fa-check-circle"></i> Plano alimentar completo
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Consultoria nutricional
+              </li>
+              <li><i class="fas fa-check-circle"></i> Desconto 20% produtos</li>
+              <li><i class="fas fa-check-circle"></i> Acesso VIP eventos</li>
+            </ul>
+            <button class="botao">Assinar Orange</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="secao depoimentos" id="depoimentos">
+      <div class="container">
+        <h2 class="titulo-secao">O Que Dizem Nossos Alunos</h2>
+        <p class="subtitulo-secao">
+          Histórias reais de transformação e conquistas alcançadas com dedicação
+          e nosso suporte.
+        </p>
+
+        <div class="grade-depoimentos">
+          <div class="cartao-depoimento animar-ao-rolar">
+            <div class="estrelas-depoimento">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i> <i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <p class="texto-depoimento">
+              "Em 3 meses consegui perder 12kg e ganhar definição muscular. O
+              plano alimentar fez toda a diferença!"
+            </p>
+            <div class="autor-depoimento">
+              <div class="avatar-autor">MC</div>
+              <div class="info-autor">
+                <h4>Mariana Costa</h4>
+                <p>Aluna há 8 meses</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cartao-depoimento animar-ao-rolar">
+            <div class="estrelas-depoimento">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i> <i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <p class="texto-depoimento">
+              "O suporte do personal é incrível. Sempre disponível para ajustar
+              meu treino e me motivar nos dias difíceis."
+            </p>
+            <div class="autor-depoimento">
+              <div class="avatar-autor">RS</div>
+              <div class="info-autor">
+                <h4>Ricardo Silva</h4>
+                <p>Aluno há 1 ano</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cartao-depoimento animar-ao-rolar">
+            <div class="estrelas-depoimento">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i> <i class="fas fa-star"></i
+              ><i class="fas fa-star-half-alt"></i>
+            </div>
+            <p class="texto-depoimento">
+              "Os suplementos têm qualidade excepcional e o preço justo. Vejo
+              resultados reais desde o primeiro mês."
+            </p>
+            <div class="autor-depoimento">
+              <div class="avatar-autor">AL</div>
+              <div class="info-autor">
+                <h4>Amanda Lima</h4>
+                <p>Aluna há 5 meses</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="secao cta" id="contato">
+      <div class="container conteudo-cta">
+        <h2>Pronto para Transformar sua Vida?</h2>
+        <p>
+          Junte-se a milhares de pessoas que já conquistaram seus objetivos com
+          a Panobianco Fitness.
+        </p>
+        <a href="#planos" class="botao botao-grande">
+          <i class="fas fa-user-plus"></i> Começar Minha Jornada
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="grade-footer">
+          <div class="marca-footer">
+            <a href="#" class="logo">
+              <img
+                src="./img/Logo panobianco academia.png"
+                alt="Panobianco Fitness"
+                class="logo-imagem"
+                style="height: 40px"
+                onerror="this.style.display = 'none'"
+              />
+            </a>
+            <p>
+              Transformando vidas através do fitness, nutrição e bem-estar desde
+              2019.
+            </p>
+            <div class="links-sociais">
+              <a href="#" aria-label="Instagram"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" aria-label="Facebook"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" aria-label="YouTube"
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <a href="#" aria-label="WhatsApp"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="links-footer">
+            <h4>Empresa</h4>
+            <ul>
+              <li><a href="#">Sobre Nós</a></li>
+              <li><a href="#">Carreiras</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Imprensa</a></li>
+            </ul>
+          </div>
+
+          <div class="links-footer">
+            <h4>Suporte</h4>
+            <ul>
+              <li><a href="#">Central de Ajuda</a></li>
+              <li><a href="#">Termos de Uso</a></li>
+              <li><a href="#">Política de Privacidade</a></li>
+              <li><a href="#">Contato</a></li>
+            </ul>
+          </div>
+
+          <div class="links-footer">
+            <h4>Contato</h4>
+            <ul>
+              <li><i class="fas fa-envelope"></i> contato@panobianco.com</li>
+              <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+              <li><i class="fas fa-map-marker-alt"></i> São Paulo, SP</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rodape">
+          <p>
+            &copy; 2026 Panobianco Fitness. Todos os direitos reservados. |
+            Desenvolvido com
+            <i class="fas fa-heart" style="color: var(--cor-primaria)"></i> para
+            sua transformação
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // ===== LOADER ROBUSTO =====
+      (function () {
+        const loader = document.getElementById("loader");
+        let loaderRemovido = false;
+
+        // Função para esconder o loader
+        function esconderLoader() {
+          if (loaderRemovido) return;
+          loaderRemovido = true;
+          loader.classList.add("oculto");
+
+          // Remove completamente do DOM após animação
+          setTimeout(() => {
+            if (loader.parentNode) {
+              loader.parentNode.removeChild(loader);
+            }
+            // Habilita scroll novamente
+            document.body.style.overflow = "";
+          }, 500);
+        }
+
+        // Previne scroll durante loading
+        document.body.style.overflow = "hidden";
+
+        // Método 1: Quando a página carrega completamente
+        window.addEventListener("load", () => {
+          setTimeout(esconderLoader, 2000);
+        });
+
+        // Método 2: Timeout de segurança (não trava mesmo se load não disparar)
+        setTimeout(esconderLoader, 4000);
+      })();
+
+      // ===== HEADER SCROLL =====
+      const cabecalho = document.getElementById("cabecalho");
+      if (cabecalho) {
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 50) {
+            cabecalho.classList.add("rolado");
+          } else {
+            cabecalho.classList.remove("rolado");
+          }
+        });
+      }
+
+      // ===== MENU MOBILE =====
+      const botaoMobile = document.getElementById("botaoMobile");
+      const navegacao = document.getElementById("navegacao");
+
+      if (botaoMobile && navegacao) {
+        botaoMobile.addEventListener("click", () => {
+          navegacao.classList.toggle("ativo");
+          botaoMobile.classList.toggle("ativo");
+        });
+
+        document.querySelectorAll("nav a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navegacao.classList.remove("ativo");
+            botaoMobile.classList.remove("ativo");
+          });
+        });
+      }
+
+      // ===== GSAP ANIMATIONS =====
+      document.addEventListener("DOMContentLoaded", () => {
+        if (
+          typeof gsap !== "undefined" &&
+          typeof ScrollTrigger !== "undefined"
+        ) {
+          gsap.registerPlugin(ScrollTrigger);
+
+          try {
+            // Hero animations
+            gsap.from(".hero-badge", {
+              y: -20,
+              opacity: 0,
+              duration: 0.8,
+              ease: "power2.out",
+            });
+            gsap.from(".hero h1", {
+              y: 30,
+              opacity: 0,
+              duration: 1,
+              delay: 0.2,
+              ease: "power3.out",
+            });
+            gsap.from(".hero p", {
+              y: 30,
+              opacity: 0,
+              duration: 1,
+              delay: 0.4,
+              ease: "power3.out",
+            });
+            gsap.from(".hero-botoes .botao", {
+              y: 20,
+              opacity: 0,
+              duration: 0.8,
+              delay: 0.6,
+              stagger: 0.15,
+              ease: "power2.out",
+            });
+            gsap.from(".item-estatistica", {
+              y: 20,
+              opacity: 0,
+              duration: 0.8,
+              delay: 0.8,
+              stagger: 0.1,
+              ease: "power2.out",
+            });
+
+            // Scroll animations
+            gsap.utils.toArray(".animar-ao-rolar").forEach((el, i) => {
+              gsap.from(el, {
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 85%",
+                  toggleActions: "play none none none",
+                },
+                y: 40,
+                opacity: 0,
+                duration: 0.8,
+                delay: (i % 5) * 0.1,
+                ease: "power2.out",
+              });
+            });
+
+            // Product cards
+            gsap.utils.toArray(".cartao-produto").forEach((c, i) => {
+              gsap.from(c, {
+                scrollTrigger: { trigger: ".grade-produtos", start: "top 80%" },
+                y: 50,
+                opacity: 0,
+                duration: 0.6,
+                delay: i * 0.15,
+                ease: "back.out(1.7)",
+              });
+            });
+
+            // Plans
+            gsap.from(".cartao-plano", {
+              scrollTrigger: { trigger: ".grade-planos", start: "top 75%" },
+              y: 60,
+              opacity: 0,
+              duration: 0.8,
+              stagger: 0.15,
+              ease: "power3.out",
+            });
+
+            // Testimonials
+            gsap.from(".cartao-depoimento", {
+              scrollTrigger: {
+                trigger: ".grade-depoimentos",
+                start: "top 80%",
+              },
+              y: 40,
+              opacity: 0,
+              duration: 0.7,
+              stagger: 0.15,
+              ease: "power2.out",
+            });
+
+            // Button hover
+            document.querySelectorAll(".botao").forEach((btn) => {
+              btn.addEventListener("mouseenter", function () {
+                gsap.to(this, {
+                  scale: 1.03,
+                  duration: 0.2,
+                  ease: "power1.out",
+                });
+              });
+              btn.addEventListener("mouseleave", function () {
+                gsap.to(this, { scale: 1, duration: 0.2, ease: "power1.out" });
+              });
+            });
+          } catch (e) {
+            console.warn("Animação falhou:", e);
+          }
+        }
+      });
+
+      // ===== SCROLL SUAVE =====
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const alvo = document.querySelector(this.getAttribute("href"));
+          if (alvo) {
+            alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
